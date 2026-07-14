@@ -1,0 +1,324 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Hello Heart Financial Dashboard&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.plot.ly/plotly-2.35.2.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg: #0b1020;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--panel: #121a2f;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--panel2: #0e1528;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text: #e8ecf7;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--muted: #aab3cf;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--border: #24304d;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent: #7aa2ff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, #08101f, #0b1020);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px 28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(10, 16, 32, 0.78);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sub {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrap {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 320px 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(18, 26, 47, 0.94);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-content: start;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 96px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: fit-content;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>input, select {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--panel2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpis {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(4, minmax(0, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--panel2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi .t {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi .v {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(2, minmax(0, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chart {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 420px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.note {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 1100px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.wrap { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.controls { position: relative; top: auto; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grid { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Hello Heart Financial Dashboard&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sub"&gt;Adjust assumptions, compare scenarios, and visualize revenue, EBITDA, margin, and valuation.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="baseRev"&gt;Base Revenue 2024 ($m)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="baseRev" type="number" value="380" min="0" step="1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="growth"&gt;Base Growth (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="growth" type="number" value="30" min="0" step="1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="gross"&gt;Gross Margin (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="gross" type="number" value="60" min="0" max="100" step="1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="sga"&gt;Sales &amp;amp; Marketing (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="sga" type="number" value="35" min="0" max="100" step="1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="rd"&gt;R&amp;amp;D (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="rd" type="number" value="10" min="0" max="100" step="1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="multiple"&gt;Exit Revenue Multiple&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="multiple" type="number" value="5" min="0" step="0.1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="case"&gt;Scenario View&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="case"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="all"&gt;All Scenarios&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="base"&gt;Base Only&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="bear"&gt;Bear Only&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="bull"&gt;Bull Only&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="note"&gt;Tip: change assumptions and the charts update automatically.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="kpis" id="kpis"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card section"&gt;&lt;div id="revChart" class="chart"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card section"&gt;&lt;div id="ebitdaChart" class="chart"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card section"&gt;&lt;div id="marginChart" class="chart"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card section"&gt;&lt;div id="valChart" class="chart"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const years = [2024, 2025, 2026, 2027, 2028, 2029];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const scenarios = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bear: { g: 0.18, gm: 0.52, sga: 0.48, rd: 0.12 },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>base: { g: 0.30, gm: 0.60, sga: 0.35, rd: 0.10 },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bull: { g: 0.42, gm: 0.66, sga: 0.28, rd: 0.09 }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function fmt(n) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (Math.abs(n) &gt;= 1000) return (n / 1000).toFixed(1) + 'b';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return n.toFixed(0) + 'm';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function calc() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const baseRev = +document.getElementById('baseRev').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const growth = +document.getElementById('growth').value / 100;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const gm = +document.getElementById('gross').value / 100;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sga = +document.getElementById('sga').value / 100;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rd = +document.getElementById('rd').value / 100;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const mult = +document.getElementById('multiple').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const view = document.getElementById('case').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const data = {};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>Object.entries(scenarios).forEach(([k, v]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const g = k === 'base' ? growth : v.g;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const gmr = k === 'base' ? gm : v.gm;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const s = k === 'base' ? sga : v.sga;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const r = k === 'base' ? rd : v.rd;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let rev = [baseRev];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let ebitda = [baseRev * (gmr - s - r)];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let margin = [(baseRev * (gmr - s - r)) / baseRev];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let val = [baseRev * mult];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 1; i &lt; years.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const x = rev[i - 1] * (1 + g);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>rev.push(x);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ebitda.push(x * (gmr - s - r));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>margin.push((x * (gmr - s - r)) / x);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>val.push(x * mult);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>data[k] = { rev, ebitda, margin, val };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const show = x =&gt; view === 'all' || view === x;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tracesRev = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tracesE = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tracesM = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tracesV = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>Object.entries(data).forEach(([k, v]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!show(k)) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tracesRev.push({ x: years, y: v.rev, name: k, type: 'scatter', mode: 'lines+markers' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tracesE.push({ x: years, y: v.ebitda, name: k, type: 'scatter', mode: 'lines+markers' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tracesM.push({ x: years, y: v.margin.map(z =&gt; z * 100), name: k, type: 'scatter', mode: 'lines+markers' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tracesV.push({ x: years, y: v.val, name: k, type: 'bar' });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>Plotly.newPlot('revChart', tracesRev, {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title: 'Revenue growth (2024-2029)',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>xaxis: { title: 'Year' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>yaxis: { title: 'Revenue $m' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>legend: { orientation: 'h' }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, { responsive: true, displayModeBar: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>Plotly.newPlot('ebitdaChart', tracesE, {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title: 'EBITDA outlook (2024-2029)',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>xaxis: { title: 'Year' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>yaxis: { title: 'EBITDA $m' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>legend: { orientation: 'h' }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, { responsive: true, displayModeBar: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>Plotly.newPlot('marginChart', tracesM, {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title: 'EBITDA margin (2024-2029)',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>xaxis: { title: 'Year' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>yaxis: { title: 'Margin %' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>legend: { orientation: 'h' }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, { responsive: true, displayModeBar: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>Plotly.newPlot('valChart', tracesV, {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title: 'Illustrative exit value',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>xaxis: { title: 'Year' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>yaxis: { title: 'Value $m' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>legend: { orientation: 'h' }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, { responsive: true, displayModeBar: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const b = data.base;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const kpis = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>['Base 2029 Rev', fmt(b.rev[b.rev.length - 1])],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>['Base 2029 Ebitda', fmt(b.ebitda[b.ebitda.length - 1])],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>['Base Margin', (b.margin[b.margin.length - 1] * 100).toFixed(1) + '%'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>['Base Exit', fmt(b.rev[b.rev.length - 1] * mult)]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpis').innerHTML = kpis.map(([t, v]) =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`&lt;div class="kpi"&gt;&lt;div class="t"&gt;${t}&lt;/div&gt;&lt;div class="v"&gt;${v}&lt;/div&gt;&lt;/div&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">      </span>).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>['baseRev', 'growth', 'gross', 'sga', 'rd', 'multiple', 'case'].forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(id).addEventListener('input', calc);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>calc();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
